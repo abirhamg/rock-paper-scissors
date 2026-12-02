@@ -1,0 +1,56 @@
+body {
+  background-color: rgb(25, 25, 25);
+  color: white;
+  font-family: Arial;
+}
+
+.para {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.rock {
+  background-color: black;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.paper {
+  background-color: black;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  border: 2px solid white;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.scissors {
+  background-color: black;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+.result {
+  font-size: 30px;
+  font-weight: 600;
+  margin-top: 50px;
+}
+
+.score {
+  margin-top: 60px;
+}
+
+.reset,.auto-play {
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+
+}
