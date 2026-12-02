@@ -5,71 +5,71 @@ let score = JSON.parse(localStorage.getItem('score')) || {
 };
 updateScore();
 
-let isPlaying=false;
+let isPlaying = false;
 let intervalId;
 
-function  autoPlay(){
-  if(!isPlaying){
-  const playerMove=pickComputerMove();
- intervalId= setInterval(() => {
-playGame(playerMove);
-  },1000)
-  document.querySelector('.auto-hello').innerHTML='Stop Playing';
-isPlaying=true;
-}
-  else{
+function autoPlay() {
+  if (!isPlaying) {
+    const playerMove = pickComputerMove();
+    intervalId = setInterval(() => {
+      playGame(playerMove);
+    }, 1000)
+    document.querySelector('.auto-hello').innerHTML = 'Stop Playing';
+    isPlaying = true;
+  }
+  else {
     clearInterval(intervalId);
-    isPlaying=false;
-     document.querySelector('.auto-hello').innerHTML='Auto Play';
+    isPlaying = false;
+    document.querySelector('.auto-hello').innerHTML = 'Auto Play';
   }
 }
-document.querySelector('.rock-hello').addEventListener('click',() => {
-playGame('rock');
-});
-document.querySelector('.paper-hello').addEventListener('click',() => {
-playGame('paper');
-});
-document.querySelector('.scissors-hello').addEventListener('click',() => {
-playGame('scissors');
-});
-
-document.querySelector('.auto-hello').addEventListener('click',() => {
-autoPlay();
-});
-
-document.querySelector('.reset-hello').addEventListener('click',() => {
-  
- score.wins = 0;
-    score.losses = 0;
-    score.ties = 0;
-    localStorage.removeItem('score');
-    alert('Score has been reset!');
-    updateScore();
-});
-
-document.body.addEventListener('keydown',(hello) => {
-if(hello.key==='r'){
+document.querySelector('.rock-hello').addEventListener('click', () => {
   playGame('rock');
-}
-else if(hello.key==='p'){
+});
+document.querySelector('.paper-hello').addEventListener('click', () => {
   playGame('paper');
-}
-
-else if(hello.key==='s'){
+});
+document.querySelector('.scissors-hello').addEventListener('click', () => {
   playGame('scissors');
-}
-if(hello.key==='a'){
-  autoPlay();
-}
+});
 
-  if(hello.key==='Backspace'){
- score.wins = 0;
+document.querySelector('.auto-hello').addEventListener('click', () => {
+  autoPlay();
+});
+
+document.querySelector('.reset-hello').addEventListener('click', () => {
+
+  score.wins = 0;
+  score.losses = 0;
+  score.ties = 0;
+  localStorage.removeItem('score');
+  alert('Score has been reset!');
+  updateScore();
+});
+
+document.body.addEventListener('keydown', (hello) => {
+  if (hello.key === 'r') {
+    playGame('rock');
+  }
+  else if (hello.key === 'p') {
+    playGame('paper');
+  }
+
+  else if (hello.key === 's') {
+    playGame('scissors');
+  }
+  if (hello.key === 'a') {
+    autoPlay();
+  }
+
+  if (hello.key === 'Backspace') {
+    score.wins = 0;
     score.losses = 0;
     score.ties = 0;
     localStorage.removeItem('score');
     alert('Score has been reset!');
     updateScore();
-    }
+  }
 
 
 });
@@ -149,6 +149,6 @@ function pickComputerMove() {
   ) {
     computerMove = 'scissors';
   }
-  
+
   return computerMove;
 }
